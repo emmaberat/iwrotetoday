@@ -949,7 +949,7 @@
 // Celebration words, quotes and words of the day live in content.json, so they can be
         // added to without touching the app itself. The app shows the copy saved on the phone
         // (works offline), and quietly fetches the live copy from the website to pick up new entries.
-        const LIVE_CONTENT_URL = 'https://emmaberat.github.io/iwrotetoday/content.json';
+        const LIVE_CONTENT_URL = 'https://iwrotetoday.ebediting.com/content.json';
         const CONTENT_LISTS = ['celebrations', 'novelQuotes', 'unusualWords', 'craftQuotes'];
         let content = { bookshopAffiliateId: '', celebrations: [], novelQuotes: [], unusualWords: [], craftQuotes: [] };
 
@@ -1076,7 +1076,7 @@
 
         // Share and rate. The Android app shares its Play Store page and offers a rating link;
         // the iPhone app and the website share the website.
-        const SITE_URL = 'https://emmaberat.github.io/iwrotetoday/';
+        const SITE_URL = 'https://iwrotetoday.ebediting.com/';
         const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.emmaberat.iwrotetoday';
         const isAndroidApp = !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'android');
         const shareAppButton = document.getElementById('share-app');

@@ -8,8 +8,8 @@ DTSTART:20261201T141500
 DURATION:PT5M
 RRULE:FREQ=DAILY
 SUMMARY:Did you write today?
-DESCRIPTION:Open I Wrote Today and check in: https://emmaberat.github.io/iwrotetoday/
-URL:https://emmaberat.github.io/iwrotetoday/
+DESCRIPTION:Open I Wrote Today and check in: https://iwrotetoday.ebediting.com/
+URL:https://iwrotetoday.ebediting.com/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Did you write today?

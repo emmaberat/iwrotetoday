@@ -1,7 +1,7 @@
 # Putting I Wrote Today on the App Store and Google Play
 
 The website is the app. Capacitor wraps it for the stores, so the iPhone and Android apps are made from the
-same files as https://emmaberat.github.io/iwrotetoday/.
+same files as https://iwrotetoday.ebediting.com/.
 
 ## Quotes don't need a store update
 
@@ -40,7 +40,7 @@ upload. If you want a different one, change `appId` in `capacitor.config.json`, 
 5. In Xcode choose **Any iOS Device (arm64)**, then **Product > Archive > Distribute App > App Store Connect >
    Upload**.
 6. In App Store Connect, fill in the listing:
-   - Privacy policy URL: https://emmaberat.github.io/iwrotetoday/privacy.html
+   - Privacy policy URL: https://iwrotetoday.ebediting.com/privacy.html
    - App Privacy: **Data Not Collected**
    - Age rating: answer honestly. Some quotes contain strong language and mature themes, so expect 12+ or higher.
    - Screenshots: upload from the simulator or your phone at the sizes it asks for.

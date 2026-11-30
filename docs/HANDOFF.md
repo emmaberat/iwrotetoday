@@ -1,6 +1,6 @@
 # I Wrote Today: handoff
 
-Last updated 19 Oct 2026. Owner: Emma Berat. Live site: https://emmaberat.github.io/iwrotetoday/
+Last updated 19 Oct 2026. Owner: Emma Berat. Live site: https://iwrotetoday.ebediting.com/ (the old address https://emmaberat.github.io/iwrotetoday/ redirects there)
 Repo: https://github.com/emmaberat/iwrotetoday (branch `main`, deployed by GitHub Pages).
 
 ## 1. What it does
@@ -73,7 +73,7 @@ Commands: `npm install`, `npm run build` (make `www/`), `npm run sync` (build + 
 public value in `content.json`.
 
 **Network calls (the only ones):**
-1. `GET https://emmaberat.github.io/iwrotetoday/content.json` (`cache: 'no-cache'`) to fetch the latest content.
+1. `GET https://iwrotetoday.ebediting.com/content.json` (`cache: 'no-cache'`) to fetch the latest content.
    GitHub Pages sends CORS headers, so this also works from the native apps.
 2. Outbound links only: `https://bookshop.org/a/<affiliateId>/<ISBN>` (falls back to
    `https://bookshop.org/book/<ISBN>` if the ID is empty).
