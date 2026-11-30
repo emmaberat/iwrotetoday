@@ -797,7 +797,7 @@
         <p class="reminder-status" id="reminder-status" role="status" hidden></p>
         <button class="nav-link" id="remove-reminder" hidden>turn off reminder</button>
 
-        <p class="reminder-note" id="reminder-note">The phone app sends its own notifications. Until then, your calendar does the reminding.</p>
+        <p class="reminder-note" id="reminder-note">Your phone's calendar does the reminding. To stop it later, delete the "Did you write today?" event in your calendar.</p>
     </div>
 
     <div class="results-screen" id="results-screen">
@@ -1446,9 +1446,33 @@
             }
         }
 
+        // iPhone/iPad Safari (and the Home Screen web app) won't add a calendar file made on the fly,
+        // so they open a ready-made one from reminders/ instead. Those come in 15-minute steps.
+        const isAppleMobileWeb = !isNativeApp && (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+
+        function openHostedCalendarReminder() {
+            const [hours, minutes] = (reminderTime.value || '20:00').split(':').map(Number);
+            const total = (Math.round((hours * 60 + minutes) / 15) * 15) % (24 * 60);
+            const hh = String(Math.floor(total / 60)).padStart(2, '0');
+            const mm = String(total % 60).padStart(2, '0');
+            const link = document.createElement('a');
+            link.href = `reminders/${hh}${mm}.ics`;
+            link.target = '_blank'; // in the Home Screen app this opens a sheet with "Add to Calendar" and "Done"
+            link.rel = 'noopener';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            const shown = new Date(2000, 0, 1, Number(hh), Number(mm)).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+            reminderStatus.textContent = `Tap "Add to Calendar" (or "Add All") to get a reminder every day at ${shown}.`;
+            reminderStatus.hidden = false;
+        }
+
         addReminderButton.addEventListener('click', function() {
             if (isNativeApp && notificationsPlugin()) {
                 turnOnReminder();
+            } else if (isAppleMobileWeb) {
+                openHostedCalendarReminder();
             } else {
                 downloadCalendarReminder();
             }
@@ -1535,6 +1559,8 @@
         // Offline support once the app is hosted (service workers don't run from a local file)
         if ('serviceWorker' in navigator && location.protocol !== 'file:' && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {
             navigator.serviceWorker.register('sw.js');
+            // Ask the browser not to clear saved writing days when the phone is short of space
+            if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function() {});
         }
 
         // The smiley doodle sits behind the page. If any text, button or card on the current screen
