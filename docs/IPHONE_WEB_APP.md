@@ -3,7 +3,7 @@
 iPhone users don't need the App Store. They open the website in Safari and add it to their Home Screen. After
 that it has its own icon, opens full screen without the Safari bars, and works offline.
 
-**The link to share:** https://emmaberat.github.io/iwrotetoday/
+**The link to share:** https://iwrotetoday.ebediting.com/
 
 ## How an iPhone user installs it
 
