@@ -383,6 +383,35 @@
             display: none;
         }
 
+        .install-tip-title {
+            font-weight: bold;
+            color: #2D4D32;
+            margin-bottom: 0.5rem;
+        }
+
+        .install-steps {
+            text-align: left;
+            padding-left: 1.4rem;
+            margin: 0;
+        }
+
+        .install-steps li {
+            margin-bottom: 0.35rem;
+        }
+
+        .install-steps svg {
+            width: 1.05em;
+            height: 1.05em;
+            vertical-align: -0.15em;
+        }
+
+        .install-tip-note {
+            margin-top: 0.5rem;
+            font-size: 0.85em;
+            font-style: italic;
+            color: #6B6B6B;
+        }
+
         .install-tip-actions {
             display: flex;
             justify-content: center;
@@ -706,7 +735,7 @@
 
         <!-- Shown once, on phones, until the app is added to the home screen -->
         <div class="install-tip" id="install-tip" hidden>
-            <p class="install-tip-text"></p>
+            <div class="install-tip-text"></div>
             <div class="install-tip-actions">
                 <button class="secondary-btn install-button" hidden>add to home screen</button>
                 <button class="nav-link" id="install-dismiss">got it</button>
@@ -732,7 +761,7 @@
 
         <!-- Same add-to-home-screen tip as on the main screen, so first-time visitors see it straight away -->
         <div class="install-tip intro-install-tip" hidden>
-            <p class="install-tip-text"></p>
+            <div class="install-tip-text"></div>
             <div class="install-tip-actions">
                 <button class="secondary-btn install-button" hidden>add to home screen</button>
             </div>
@@ -797,7 +826,7 @@
         <p class="reminder-status" id="reminder-status" role="status" hidden></p>
         <button class="nav-link" id="remove-reminder" hidden>turn off reminder</button>
 
-        <p class="reminder-note" id="reminder-note">The phone app sends its own notifications. Until then, your calendar does the reminding.</p>
+        <p class="reminder-note" id="reminder-note">Your phone's calendar does the reminding. To stop it later, delete the "Did you write today?" event in your calendar.</p>
     </div>
 
     <div class="results-screen" id="results-screen">
@@ -1446,9 +1475,33 @@
             }
         }
 
+        // iPhone/iPad Safari (and the Home Screen web app) won't add a calendar file made on the fly,
+        // so they open a ready-made one from reminders/ instead. Those come in 15-minute steps.
+        const isAppleMobileWeb = !isNativeApp && (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+
+        function openHostedCalendarReminder() {
+            const [hours, minutes] = (reminderTime.value || '20:00').split(':').map(Number);
+            const total = (Math.round((hours * 60 + minutes) / 15) * 15) % (24 * 60);
+            const hh = String(Math.floor(total / 60)).padStart(2, '0');
+            const mm = String(total % 60).padStart(2, '0');
+            const link = document.createElement('a');
+            link.href = `reminders/${hh}${mm}.ics`;
+            link.target = '_blank'; // in the Home Screen app this opens a sheet with "Add to Calendar" and "Done"
+            link.rel = 'noopener';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            const shown = new Date(2000, 0, 1, Number(hh), Number(mm)).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+            reminderStatus.textContent = `Tap "Add to Calendar" (or "Add All") to get a reminder every day at ${shown}.`;
+            reminderStatus.hidden = false;
+        }
+
         addReminderButton.addEventListener('click', function() {
             if (isNativeApp && notificationsPlugin()) {
                 turnOnReminder();
+            } else if (isAppleMobileWeb) {
+                openHostedCalendarReminder();
             } else {
                 downloadCalendarReminder();
             }
@@ -1480,8 +1533,38 @@
         const installTips = document.querySelectorAll('.install-tip');
         let installPrompt = null;
 
-        function setInstallText(text) {
-            installTips.forEach(tip => { tip.querySelector('.install-tip-text').textContent = text; });
+        // Share icon as iPhone shows it (square with an arrow pointing up)
+        const SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="#2D4D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
+        const INSTALL_STEPS = {
+            ios: '<p class="install-tip-title">Get I Wrote Today on your iPhone</p>' +
+                '<ol class="install-steps">' +
+                '<li>Open this page in <strong>Safari</strong> (or Chrome).</li>' +
+                '<li>Tap the <strong>Share</strong> button ' + SHARE_ICON + ' (at the bottom of the screen, or under <strong>⋯</strong>).</li>' +
+                '<li>Scroll down and tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>' +
+                '<li>Open <strong>I Wrote Today</strong> from your Home Screen from now on.</li>' +
+                '</ol>' +
+                '<p class="install-tip-note">Free, no App Store needed. Your writing days stay on your phone.</p>',
+            iosChrome: '<p class="install-tip-title">Get I Wrote Today on your iPhone</p>' +
+                '<ol class="install-steps">' +
+                '<li>Tap the <strong>Share</strong> button ' + SHARE_ICON + ' in the address bar at the top right.</li>' +
+                '<li>Tap <strong>Add to Home Screen</strong> (you may need to tap <strong>More</strong> first), then <strong>Add</strong>.</li>' +
+                '<li>Open <strong>I Wrote Today</strong> from your Home Screen from now on.</li>' +
+                '</ol>' +
+                '<p class="install-tip-note">Free, no App Store needed. Your writing days stay on your phone. Safari works too.</p>',
+            android: '<p class="install-tip-title">Get I Wrote Today on your phone</p>' +
+                '<ol class="install-steps">' +
+                '<li>Open this page in <strong>Chrome</strong>.</li>' +
+                '<li>Tap the menu <strong>⋮</strong> at the top right.</li>' +
+                '<li>Tap <strong>Add to Home screen</strong> (or <strong>Install app</strong>), then <strong>Install</strong>.</li>' +
+                '<li>Open <strong>I Wrote Today</strong> from your Home screen from now on.</li>' +
+                '</ol>' +
+                '<p class="install-tip-note">Free. Your writing days stay on your phone.</p>',
+            prompt: '<p class="install-tip-title">Get I Wrote Today on your phone</p>' +
+                '<p>Add it to your Home screen and it opens like an app, even offline.</p>'
+        };
+
+        function setInstallText(kind) {
+            installTips.forEach(tip => { tip.querySelector('.install-tip-text').innerHTML = INSTALL_STEPS[kind]; });
         }
 
         function hideInstallTips() {
@@ -1497,19 +1580,18 @@
             let dismissed = false;
             try { dismissed = localStorage.getItem('installTipDismissed') === 'yes'; } catch (e) {}
 
-            if (installed || dismissed || !(isIOS || isAndroid)) return;
+            if (installed || !(isIOS || isAndroid)) return;
 
-            setInstallText(isIOS
-                ? 'Keep I Wrote Today on your phone: tap the Share button, then "Add to Home Screen".'
-                : 'Keep I Wrote Today on your phone: open the browser menu (⋮), then "Install app" or "Add to Home screen".');
-            installTips.forEach(tip => { tip.hidden = false; });
+            // "got it" hides the tip on the main screen; the "how it works" page always keeps the steps
+            setInstallText(isIOS ? (/CriOS/.test(navigator.userAgent) ? 'iosChrome' : 'ios') : 'android');
+            installTips.forEach(tip => { tip.hidden = dismissed && !tip.classList.contains('intro-install-tip'); });
         }
 
         // Android Chrome can install directly; swap the instructions for a button when it offers to
         window.addEventListener('beforeinstallprompt', function(event) {
             event.preventDefault();
             installPrompt = event;
-            setInstallText('Keep I Wrote Today on your phone, like an app.');
+            setInstallText('prompt');
             document.querySelectorAll('.install-button').forEach(button => { button.hidden = false; });
         });
 
@@ -1535,6 +1617,8 @@
         // Offline support once the app is hosted (service workers don't run from a local file)
         if ('serviceWorker' in navigator && location.protocol !== 'file:' && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {
             navigator.serviceWorker.register('sw.js');
+            // Ask the browser not to clear saved writing days when the phone is short of space
+            if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function() {});
         }
 
         // The smiley doodle sits behind the page. If any text, button or card on the current screen

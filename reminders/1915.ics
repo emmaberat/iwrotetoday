@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//I Wrote Today//Daily Reminder//EN
+BEGIN:VEVENT
+UID:daily-reminder-1915@iwrotetoday
+DTSTAMP:20261201T000000Z
+DTSTART:20261201T191500
+DURATION:PT5M
+RRULE:FREQ=DAILY
+SUMMARY:Did you write today?
+DESCRIPTION:Open I Wrote Today and check in: https://emmaberat.github.io/iwrotetoday/
+URL:https://emmaberat.github.io/iwrotetoday/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Did you write today?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
