@@ -7,7 +7,8 @@ that it has its own icon, opens full screen without the Safari bars, and works o
 
 ## How an iPhone user installs it
 
-1. Open the link in **Safari** (Chrome on iPhone works too on iOS 16.4 or newer).
+1. Open the link in **Safari** or **Chrome** (Chrome needs iOS 16.4 or newer; in Chrome the Share button is in the
+   address bar at the top right, and "Add to Home Screen" may be under **More**).
 2. Tap the **Share** button (the square with an arrow pointing up, at the bottom of the screen, or behind the
    "..." button on newer iPhones).
 3. Scroll down and tap **Add to Home Screen**, then **Add**.

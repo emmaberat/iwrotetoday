@@ -1538,12 +1538,19 @@
         const INSTALL_STEPS = {
             ios: '<p class="install-tip-title">Get I Wrote Today on your iPhone</p>' +
                 '<ol class="install-steps">' +
-                '<li>Open this page in <strong>Safari</strong>.</li>' +
+                '<li>Open this page in <strong>Safari</strong> (or Chrome).</li>' +
                 '<li>Tap the <strong>Share</strong> button ' + SHARE_ICON + ' (at the bottom of the screen, or under <strong>⋯</strong>).</li>' +
                 '<li>Scroll down and tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>' +
                 '<li>Open <strong>I Wrote Today</strong> from your Home Screen from now on.</li>' +
                 '</ol>' +
                 '<p class="install-tip-note">Free, no App Store needed. Your writing days stay on your phone.</p>',
+            iosChrome: '<p class="install-tip-title">Get I Wrote Today on your iPhone</p>' +
+                '<ol class="install-steps">' +
+                '<li>Tap the <strong>Share</strong> button ' + SHARE_ICON + ' in the address bar at the top right.</li>' +
+                '<li>Tap <strong>Add to Home Screen</strong> (you may need to tap <strong>More</strong> first), then <strong>Add</strong>.</li>' +
+                '<li>Open <strong>I Wrote Today</strong> from your Home Screen from now on.</li>' +
+                '</ol>' +
+                '<p class="install-tip-note">Free, no App Store needed. Your writing days stay on your phone. Safari works too.</p>',
             android: '<p class="install-tip-title">Get I Wrote Today on your phone</p>' +
                 '<ol class="install-steps">' +
                 '<li>Open this page in <strong>Chrome</strong>.</li>' +
@@ -1576,7 +1583,7 @@
             if (installed || !(isIOS || isAndroid)) return;
 
             // "got it" hides the tip on the main screen; the "how it works" page always keeps the steps
-            setInstallText(isIOS ? 'ios' : 'android');
+            setInstallText(isIOS ? (/CriOS/.test(navigator.userAgent) ? 'iosChrome' : 'ios') : 'android');
             installTips.forEach(tip => { tip.hidden = dismissed && !tip.classList.contains('intro-install-tip'); });
         }
 
