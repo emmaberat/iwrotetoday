@@ -14,7 +14,9 @@ that it has its own icon, opens full screen without the Safari bars, and works o
 4. Open **I Wrote Today** from the Home Screen from now on, not from Safari. That keeps the writing days safe
    (see below).
 
-The app shows these steps itself in a small tip the first time someone opens it in Safari.
+The website shows these steps itself on phones (a box with numbered steps, on the welcome page and the main
+screen). "got it" hides it on the main screen, but the "how it works" page always keeps it until the app is
+installed. Android phones get the Chrome steps instead.
 
 ## Daily reminder on iPhone
 

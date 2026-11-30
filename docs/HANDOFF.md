@@ -117,7 +117,7 @@ the next time they open online. Add new entries to the end of a list. Each novel
 
 Current content: 29 novel quotes, 17 celebration words, 22 unusual words, 6 craft quotes.
 
-**Any change to `index.html`, images or icons:** bump `CACHE` in `sw.js` (currently `iwrotetoday-v25`), then
+**Any change to `index.html`, images or icons:** bump `CACHE` in `sw.js` (currently `iwrotetoday-v26`), then
 `npm run build && npx cap sync`, commit and push. App store users only get code/design changes through a new
 store build.
 
