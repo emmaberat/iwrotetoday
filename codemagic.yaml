@@ -1,0 +1,50 @@
+# Builds the iPhone app in the cloud on a Mac (Codemagic), so no Mac is needed.
+# Start a build from codemagic.io: the "ios-app-store" workflow. The finished build
+# goes to App Store Connect / TestFlight. It is NOT submitted for App Store review:
+# that stays a manual button in App Store Connect.
+#
+# One-time setup is in docs/IOS_FROM_WINDOWS.md.
+
+workflows:
+  ios-app-store:
+    name: iPhone app to TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      # Name you give the App Store Connect API key in Codemagic
+      # (Team settings > Team integrations > Developer Portal).
+      app_store_connect: iwrotetoday-asc-key
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.emmaberat.iwrotetoday
+      node: 22
+      xcode: latest
+    scripts:
+      - name: Install npm packages
+        script: npm ci
+      - name: Copy the website into the iPhone project
+        script: |
+          npm run build
+          npx cap sync ios
+      - name: Use the signing files
+        script: xcode-project use-profiles
+      - name: Set the build number
+        script: |
+          cd ios/App
+          # Codemagic's own counter goes up by one for every build, which keeps
+          # each upload's build number unique. 100+ leaves room for manual builds.
+          agvtool new-version -all $((BUILD_NUMBER + 100))
+      - name: Build the .ipa
+        script: |
+          xcode-project build-ipa \
+            --project ios/App/App.xcodeproj \
+            --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false
