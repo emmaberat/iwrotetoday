@@ -12,6 +12,8 @@ becomes a commission link.
 
 Only changes to the app's own code or design (`index.html`, icons) need a new build and a store update.
 
+> **No Mac?** Build the iPhone app in the cloud instead: see `docs/IOS_FROM_WINDOWS.md`.
+
 ## One-time setup on your Mac
 
 1. Install **Xcode** (App Store), then open it once to accept the licence and install components.
