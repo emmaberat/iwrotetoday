@@ -1,5 +1,5 @@
 // Bump this when any cached file changes so phones pick up the new version.
-const CACHE = 'iwrotetoday-v26';
+const CACHE = 'iwrotetoday-v27';
 const FILES = [
     './',
     './index.html',
@@ -10,7 +10,9 @@ const FILES = [
     './icons/apple-touch-icon.png',
     './images/paper.svg',
     './images/ink.svg',
-    './images/smiley.svg'
+    './images/smiley.svg',
+    './images/badge-app-store.svg',
+    './images/badge-google-play.svg'
 ];
 
 self.addEventListener('install', event => {
