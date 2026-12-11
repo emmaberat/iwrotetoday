@@ -18,6 +18,11 @@ A one-tap daily writing check-in. No writing happens in the app; it only records
   iOS won't add a generated one (see `docs/IPHONE_WEB_APP.md`).
 - **Share and rate:** the how-it-works page has "share this app" (the native share sheet in the apps, the browser's share
   or copy-link on the website) and, in the Android app only, "rate on google play".
+- **Store badges (website only):** official "Download on the App Store" and "Get it on Google Play" badges under the
+  main screen's links and on the how-it-works page (`images/badge-*.svg`, unmodified artwork from Apple and Google).
+  iPhone/iPad visitors see only the App Store one, Android only Google Play, computers both. Hidden inside the store
+  apps, and on the main screen once the web app is on the Home Screen. Safari also shows Apple's Smart App Banner
+  (`apple-itunes-app` meta tag). The add-to-home-screen steps stay, as the "web version" alternative.
 - **How it works / intro / privacy** pages. Lowercase "i wrote today" on the how-it-works page is deliberate.
 - **Smiley doodle with "EB" initials** in the bottom corner of each page. It hides itself when it would overlap
   content.

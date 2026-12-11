@@ -9,6 +9,8 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="I Wrote Today">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <!-- Safari on iPhone shows its own "open in the App Store" banner -->
+    <meta name="apple-itunes-app" content="app-id=6845501365">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -350,6 +352,45 @@
 
         .back-button {
             top: max(20px, env(safe-area-inset-top));
+        }
+
+        /* Official store badges (website only; hidden inside the store apps).
+           Both badges share one height, as Apple and Google ask, with clear space around them. */
+        .store-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.75rem 1rem;
+            margin-top: 2.5rem;
+        }
+
+        .store-badges[hidden] {
+            display: none;
+        }
+
+        .store-badges a {
+            display: block;
+            line-height: 0;
+            border-radius: 8px;
+        }
+
+        .store-badges a[hidden] {
+            display: none;
+        }
+
+        .store-badges img {
+            height: 46px;
+            width: auto;
+        }
+
+        .store-badges a:focus-visible {
+            outline: 2px solid #2D4D32;
+            outline-offset: 3px;
+        }
+
+        .intro-store-badges {
+            margin: -0.5rem 0 1.75rem;
         }
 
         /* Links under the check-in button */
@@ -733,6 +774,16 @@
             <button class="nav-link" id="intro-link">how it works</button>
         </nav>
 
+        <!-- Store downloads, on the website only (the phone's own store first, both on a computer) -->
+        <div class="store-badges" hidden>
+            <a class="store-badge store-badge-ios" href="https://apps.apple.com/app/id6845501365" target="_blank" rel="noopener">
+                <img src="images/badge-app-store.svg" alt="Download on the App Store" width="138" height="46">
+            </a>
+            <a class="store-badge store-badge-android" href="https://play.google.com/store/apps/details?id=com.emmaberat.iwrotetoday" target="_blank" rel="noopener">
+                <img src="images/badge-google-play.svg" alt="Get it on Google Play" width="155" height="46">
+            </a>
+        </div>
+
         <!-- Shown once, on phones, until the app is added to the home screen -->
         <div class="install-tip" id="install-tip" hidden>
             <div class="install-tip-text"></div>
@@ -757,6 +808,15 @@
         <div class="intro-share">
             <button class="nav-link" id="share-app">share this app</button>
             <a class="nav-link" id="rate-app" href="https://play.google.com/store/apps/details?id=com.emmaberat.iwrotetoday" target="_blank" rel="noopener" hidden>rate on google play</a>
+        </div>
+
+        <div class="store-badges intro-store-badges" hidden>
+            <a class="store-badge store-badge-ios" href="https://apps.apple.com/app/id6845501365" target="_blank" rel="noopener">
+                <img src="images/badge-app-store.svg" alt="Download on the App Store" width="138" height="46">
+            </a>
+            <a class="store-badge store-badge-android" href="https://play.google.com/store/apps/details?id=com.emmaberat.iwrotetoday" target="_blank" rel="noopener">
+                <img src="images/badge-google-play.svg" alt="Get it on Google Play" width="155" height="46">
+            </a>
         </div>
 
         <!-- Same add-to-home-screen tip as on the main screen, so first-time visitors see it straight away -->
@@ -1536,22 +1596,22 @@
         // Share icon as iPhone shows it (square with an arrow pointing up)
         const SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="#2D4D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
         const INSTALL_STEPS = {
-            ios: '<p class="install-tip-title">Get I Wrote Today on your iPhone</p>' +
+            ios: '<p class="install-tip-title">Or add the web version to your iPhone</p>' +
                 '<ol class="install-steps">' +
                 '<li>Open this page in <strong>Safari</strong> (or Chrome).</li>' +
                 '<li>Tap the <strong>Share</strong> button ' + SHARE_ICON + ' (at the bottom of the screen, or under <strong>⋯</strong>).</li>' +
                 '<li>Scroll down and tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>' +
                 '<li>Open <strong>I Wrote Today</strong> from your Home Screen from now on.</li>' +
                 '</ol>' +
-                '<p class="install-tip-note">Free, no App Store needed. Your writing days stay on your phone.</p>',
-            iosChrome: '<p class="install-tip-title">Get I Wrote Today on your iPhone</p>' +
+                '<p class="install-tip-note">Free, no download needed. Your writing days stay on your phone.</p>',
+            iosChrome: '<p class="install-tip-title">Or add the web version to your iPhone</p>' +
                 '<ol class="install-steps">' +
                 '<li>Tap the <strong>Share</strong> button ' + SHARE_ICON + ' in the address bar at the top right.</li>' +
                 '<li>Tap <strong>Add to Home Screen</strong> (you may need to tap <strong>More</strong> first), then <strong>Add</strong>.</li>' +
                 '<li>Open <strong>I Wrote Today</strong> from your Home Screen from now on.</li>' +
                 '</ol>' +
-                '<p class="install-tip-note">Free, no App Store needed. Your writing days stay on your phone. Safari works too.</p>',
-            android: '<p class="install-tip-title">Get I Wrote Today on your phone</p>' +
+                '<p class="install-tip-note">Free, no download needed. Your writing days stay on your phone. Safari works too.</p>',
+            android: '<p class="install-tip-title">Or add the web version to your phone</p>' +
                 '<ol class="install-steps">' +
                 '<li>Open this page in <strong>Chrome</strong>.</li>' +
                 '<li>Tap the menu <strong>⋮</strong> at the top right.</li>' +
@@ -1559,7 +1619,7 @@
                 '<li>Open <strong>I Wrote Today</strong> from your Home screen from now on.</li>' +
                 '</ol>' +
                 '<p class="install-tip-note">Free. Your writing days stay on your phone.</p>',
-            prompt: '<p class="install-tip-title">Get I Wrote Today on your phone</p>' +
+            prompt: '<p class="install-tip-title">Or add the web version to your phone</p>' +
                 '<p>Add it to your Home screen and it opens like an app, even offline.</p>'
         };
 
@@ -1571,6 +1631,17 @@
             installTips.forEach(tip => { tip.hidden = true; });
         }
 
+        // Store badges: never inside the store apps. On an iPhone/iPad only the App Store, on Android
+        // only Google Play, on a computer both. Once added to the Home Screen, only on "how it works".
+        function setupStoreBadges(isIOS, isAndroid, isStoreApp, installed) {
+            if (isStoreApp) return;
+            document.querySelectorAll('.store-badges').forEach(group => {
+                group.querySelector('.store-badge-ios').hidden = isAndroid;
+                group.querySelector('.store-badge-android').hidden = isIOS;
+                group.hidden = installed && !group.classList.contains('intro-store-badges');
+            });
+        }
+
         function setupInstallTip() {
             const isAndroid = /Android/.test(navigator.userAgent);
             const isIOS = !isAndroid && (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
@@ -1579,6 +1650,8 @@
             const installed = isStoreApp || window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
             let dismissed = false;
             try { dismissed = localStorage.getItem('installTipDismissed') === 'yes'; } catch (e) {}
+
+            setupStoreBadges(isIOS, isAndroid, isStoreApp, installed);
 
             if (installed || !(isIOS || isAndroid)) return;
 
